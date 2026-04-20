@@ -20,6 +20,7 @@ import {
   transferParseConfig,
   type ParseConfig,
 } from "@/lib/screenplay/parse-screenplay"
+import { site } from "@/lib/site"
 import {
   isScriptSlug,
   scriptDisplayTitle,
@@ -86,6 +87,14 @@ export default async function ScriptPage({
   const acts = dict.scriptsActs[slug]
   const parseConfig = localizeParseConfig(mod.base, [acts.act1, acts.act2])
 
+  const pdfDownload =
+    slug === "hostile-occupancy"
+      ? {
+          href: site.screenplays[0].pdfHref,
+          label: dict.scriptsPage.downloadPdf,
+        }
+      : undefined
+
   return (
     <main id="main" className="flex-1">
       <ScreenplayView
@@ -94,6 +103,7 @@ export default async function ScriptPage({
         title={scriptDisplayTitle(slug, locale)}
         parseConfig={parseConfig}
         scriptsPage={dict.scriptsPage}
+        pdfDownload={pdfDownload}
       />
     </main>
   )

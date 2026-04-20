@@ -1,6 +1,8 @@
 import Link from "next/link"
+import { Download } from "lucide-react"
 
 import { ScreenplayNavAside } from "@/components/screenplay/screenplay-nav-aside"
+import { buttonVariants } from "@/components/ui/button"
 import type { Locale } from "@/i18n/config"
 import type { Messages } from "@/i18n/dictionary"
 import { getDictionary } from "@/i18n/dictionary"
@@ -10,6 +12,7 @@ import {
   type ScreenplayLine,
 } from "@/lib/screenplay/parse-screenplay"
 import { withLocale } from "@/i18n/paths"
+import { cn } from "@/lib/utils"
 
 function metaLineIsTitle(line: string, title: string): boolean {
   const a = line.trim().toLowerCase().replace(/^the\s+/i, "")
@@ -37,12 +40,14 @@ export function ScreenplayView({
   title,
   parseConfig,
   scriptsPage,
+  pdfDownload,
 }: {
   raw: string
   locale: Locale
   title: string
   parseConfig: ParseConfig
   scriptsPage: Messages["scriptsPage"]
+  pdfDownload?: { href: string; label: string }
 }) {
   const dict = getDictionary(locale)
   const home = withLocale(locale, "/")
@@ -67,6 +72,22 @@ export function ScreenplayView({
           {title}
         </h1>
         <p className="mt-2 text-muted-foreground">{scriptsPage.screenplayIntro}</p>
+
+        {pdfDownload ? (
+          <div className="mt-8 flex justify-center">
+            <a
+              href={pdfDownload.href}
+              download="Hostile-Occupancy.pdf"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "default" }),
+                "gap-2 uppercase tracking-[0.2em]"
+              )}
+            >
+              <Download className="size-4" aria-hidden />
+              {pdfDownload.label}
+            </a>
+          </div>
+        ) : null}
 
         <div className="mx-auto mt-12 max-w-2xl space-y-1 text-base leading-relaxed sm:text-[15px]">
           {annotated.map(({ line, firstOfAct }, idx) => (

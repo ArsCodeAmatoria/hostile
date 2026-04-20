@@ -105,6 +105,7 @@ type Messages = {
     screenplayIntro: string
     navLabel: string
     navAria: string
+    downloadPdf: string
   }
   scriptsActs: Record<ScriptSlug, { act1: string; act2: string }>
   screenplayDescriptions: Record<string, string>
@@ -234,6 +235,7 @@ const en: Messages = {
     screenplayIntro: "Feature screenplay — read below.",
     navLabel: "Contents",
     navAria: "Screenplay contents — acts and scenes",
+    downloadPdf: "Download PDF",
   },
   scriptsActs: {
     "hostile-occupancy": {
@@ -391,6 +393,7 @@ const fr: Messages = {
       "Scénario long métrage — texte intégral ci-dessous (anglais).",
     navLabel: "Sommaire",
     navAria: "Sommaire du scénario — actes et scènes",
+    downloadPdf: "Télécharger le PDF (anglais)",
   },
   scriptsActs: {
     "hostile-occupancy": {

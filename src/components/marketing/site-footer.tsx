@@ -17,13 +17,14 @@ export function SiteFooter({
       <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-14">
         <p className="text-sm font-semibold uppercase tracking-[0.32em] text-muted-foreground sm:text-base">
           © {new Date().getFullYear()}{" "}
-          <LocalizedLink
-            locale={locale}
-            href="/"
+          <a
+            href={site.productionCompanyUrl}
             className="transition-colors hover:text-foreground"
+            rel="noopener noreferrer"
+            target="_blank"
           >
             {name}
-          </LocalizedLink>
+          </a>
         </p>
         <nav
           className="flex flex-wrap gap-8 text-sm font-medium uppercase tracking-[0.28em] text-muted-foreground sm:text-base"
